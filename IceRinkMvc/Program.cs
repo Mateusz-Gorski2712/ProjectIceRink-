@@ -1,4 +1,11 @@
+using IceRinkMvc.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<IceRinkDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("IceRinkDb")));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
